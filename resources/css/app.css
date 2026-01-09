@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Pagination Styles */
+.pagination {
+    @apply flex items-center justify-center space-x-2;
+}
+
+.pagination .page-item {
+    @apply inline-flex;
+}
+
+.pagination .page-link {
+    @apply px-3 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50;
+}
+
+.pagination .page-item.active .page-link {
+    @apply bg-blue-600 text-white border-blue-600;
+}
+
+.pagination .page-item.disabled .page-link {
+    @apply opacity-50 cursor-not-allowed;
+}

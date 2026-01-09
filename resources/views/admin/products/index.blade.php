@@ -1,0 +1,46 @@
+@extends('layouts.admin')
+
+@section('title', 'Products')
+@section('breadcrumb', 'Products')
+
+@section('content')
+<div class="space-y-6">
+    <!-- Page Header -->
+    <div class="flex justify-between items-center">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Products</h1>
+            <p class="text-gray-600">Manage your store products</p>
+        </div>
+        <a href="{{ route('admin.products.create') }}" 
+           class="btn-primary inline-flex items-center">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            Add Product
+        </a>
+    </div>
+
+    <!-- Livewire Component -->
+    <div class="bg-white shadow-sm rounded-lg">
+        <livewire:admin.products.index />
+    </div>
+</div>
+@endsection
+
+@push('scripts')
+<script>
+    document.addEventListener('livewire:initialized', () => {
+        // Confirm delete modal
+        Livewire.on('confirmDelete', (event) => {
+            if (confirm('Are you sure you want to delete this product?')) {
+                Livewire.dispatch('deleteProduct', { id: event.detail.id });
+            }
+        });
+
+        // Show success notification
+        Livewire.on('showNotification', (event) => {
+            alert(event.detail.message);
+        });
+    });
+</script>
+@endpush
